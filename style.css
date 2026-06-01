@@ -1,0 +1,77 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f4ebd9;
+    overflow: hidden;
+}
+
+
+.clock {
+    position: relative;
+    height: 500px;
+    width: 500px;
+    background: url('https://i.pinimg.com/736x/74/d9/0c/74d90cc05c5fdd48b005ece6dbff2d4f.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 
+                inset 0 0 20px rgba(0, 0, 0, 0.05);
+    border: 8px solid #4a3728; 
+}
+
+
+.center-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    background-color: #8c6239; 
+    border: 2px solid #fff;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+
+.hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%; 
+    transform-origin: bottom center;
+    border-radius: 4px;
+    z-index: 5;
+}
+
+
+.hour {
+    height: 120px;
+    width: 6px;
+    background-color: #2b1d12;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+
+.minute {
+    height: 145px;
+    width: 4px;
+    background-color: #8c6239;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+
+.second {
+    height: 160px;
+    width: 2px;
+    background-color: #a63a2b; 
+}

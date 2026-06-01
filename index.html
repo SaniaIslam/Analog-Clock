@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog Clock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="clock">
+        <div class="center-pin"></div>
+        
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+    </div>
+
+    <script>
+        function clock() {
+            const hour = document.getElementById('hour');
+            const minute = document.getElementById('minute');
+            const second = document.getElementById('second');
+            
+            const date = new Date();
+            const hr = date.getHours();
+            const min = date.getMinutes();
+            const sec = date.getSeconds();
+
+            //rotation logic
+            const hrRotation = (hr % 12) * 30 + min * 0.5;
+            const minRotation = min * 6 + sec * 0.1;
+            const secRotation = sec * 6;
+
+            hour.style.transform = `translateX(-50%) rotate(${hrRotation}deg)`;
+            minute.style.transform = `translateX(-50%) rotate(${minRotation}deg)`;
+            second.style.transform = `translateX(-50%) rotate(${secRotation}deg)`;
+        }
+
+        // Real-time update
+        setInterval(clock, 1000);
+        clock(); // Initial setup lag avoid
+    </script>
+</body>
+</html>
